@@ -6,7 +6,7 @@ export default function AuthLayout() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-white tracking-tight">
-            RutaBrasil
+            Los Huapes
           </h1>
           <p className="text-gold mt-1 text-sm font-medium">Panel de Administración</p>
         </div>

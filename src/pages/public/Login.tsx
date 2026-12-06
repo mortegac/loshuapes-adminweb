@@ -65,57 +65,55 @@ export default function Login() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
-        .rb-login{margin:0;min-height:100svh;font:14px Montserrat,Arial,sans-serif;color:#15392f}
+        .rb-login{margin:0;min-height:100svh;font:14px 'Open Sans',system-ui,sans-serif;color:#0D1207}
         .rb-main{display:grid;grid-template-columns:45% 55%;min-height:100svh}
         @media(max-width:768px){.rb-main{grid-template-columns:1fr}.rb-brand{display:none}}
-        .rb-brand{position:relative;isolation:isolate;background:#064e3b;color:#fff;padding:48px clamp(28px,5vw,80px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-        .rb-brand::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#064e3b 0%,#064e3be8 34%,#064e3b55 75%,#064e3be8 100%),url('/login-bg.jpg') center/cover no-repeat}
-        .rb-brand .mark{height:56px;width:auto}
-        .rb-brand .word{font-family:Poppins,sans-serif;font-size:clamp(22px,3vw,32px);font-weight:700;margin-top:16px;letter-spacing:-0.5px}
-        .rb-brand .word span{color:#ffc928}
-        .rb-brand h1{font-family:Poppins,sans-serif;font-size:clamp(24px,3.5vw,38px);font-weight:700;line-height:1.2;margin:16px 0 12px}
-        .rb-brand h1 span{color:#ffc928}
+        .rb-brand{position:relative;isolation:isolate;background:#1A3428;color:#fff;padding:48px clamp(28px,5vw,80px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+        .rb-brand::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#1A3428 0%,rgba(26,52,40,0.9) 34%,rgba(26,52,40,0.55) 75%,rgba(26,52,40,0.9) 100%),url('/login-bg.jpg') center/cover no-repeat}
+        .rb-brand .wordmark{font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:0.02em;line-height:1.1}
+        .rb-brand .wordmark-sub{font-family:'Open Sans',system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#C05C28;margin-top:4px;display:block}
+        .rb-brand h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3.5vw,38px);font-weight:700;line-height:1.2;margin:16px 0 12px}
+        .rb-brand h1 span{color:#C05C28}
         .rb-brand p{opacity:.8;line-height:1.6;max-width:360px;margin:0}
         .rb-brand small{opacity:.5;font-size:12px}
         .rb-eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
-        .rb-access{display:flex;flex-direction:column;background:#fcfaf5}
-        .rb-top{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;border-bottom:1px solid #e8f0ea}
-        .rb-top a{color:#064e3b;text-decoration:none;font-size:13px;font-weight:500}
+        .rb-access{display:flex;flex-direction:column;background:#F4EFE4}
+        .rb-top{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;border-bottom:1px solid #D6CEBB}
+        .rb-top a{color:#1A3428;text-decoration:none;font-size:13px;font-weight:500}
         .rb-top a:hover{text-decoration:underline}
-        .rb-top span{font-size:12px;color:#52675f}
+        .rb-top span{font-size:12px;color:#6B7260}
         .rb-panel{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 40px}
         .rb-inner{width:100%;max-width:420px}
-        .rb-inner .eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#009d91;font-weight:600;margin-bottom:8px}
-        .rb-inner h2{font-family:Poppins,sans-serif;font-size:28px;font-weight:700;color:#064e3b;margin:0 0 6px}
-        .rb-inner .muted{color:#52675f;margin:0 0 24px}
+        .rb-inner .eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#C05C28;font-weight:600;margin-bottom:8px}
+        .rb-inner h2{font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:700;color:#1A3428;margin:0 0 6px}
+        .rb-inner .muted{color:#6B7260;margin:0 0 24px}
         .rb-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
-        .rb-role{border:1.5px solid #d7dfd9;border-radius:8px;padding:10px 8px;cursor:pointer;background:white;font-size:12px;font-weight:500;color:#52675f;transition:all .15s;font-family:inherit}
-        .rb-role:hover{border-color:#009d91;color:#009d91}
-        .rb-role.on{border-color:#064e3b;background:#eaf5ef;color:#064e3b;font-weight:600}
-        .rb-label{display:block;font-size:13px;font-weight:600;color:#064e3b;margin-bottom:6px}
+        .rb-role{border:1.5px solid #D6CEBB;border-radius:2px;padding:10px 8px;cursor:pointer;background:white;font-size:12px;font-weight:500;color:#6B7260;transition:all .15s;font-family:inherit}
+        .rb-role:hover{border-color:#C05C28;color:#C05C28}
+        .rb-role.on{border-color:#1A3428;background:#eaf1ec;color:#1A3428;font-weight:600}
+        .rb-label{display:block;font-size:13px;font-weight:600;color:#1A3428;margin-bottom:6px}
         .rb-fw{margin-bottom:16px}
-        .rb-ctrl{width:100%;padding:11px 14px;border:1.5px solid #d7dfd9;border-radius:8px;font-size:14px;color:#15392f;background:white;transition:border-color .15s;box-sizing:border-box;font-family:inherit}
-        .rb-ctrl:focus{border-color:#009d91;outline:none}
+        .rb-ctrl{width:100%;padding:11px 14px;border:1.5px solid #D6CEBB;border-radius:2px;font-size:14px;color:#0D1207;background:white;transition:border-color .15s;box-sizing:border-box;font-family:inherit}
+        .rb-ctrl:focus{border-color:#C05C28;outline:none}
         .rb-pw{position:relative}
         .rb-pw .rb-ctrl{padding-right:72px}
-        .rb-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:12px;font-weight:600;color:#009d91;padding:4px;font-family:inherit}
+        .rb-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:12px;font-weight:600;color:#C05C28;padding:4px;font-family:inherit}
         .rb-opts{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px}
-        .rb-opts label{display:flex;align-items:center;gap:6px;cursor:pointer;color:#52675f}
-        .rb-opts a{color:#009d91;text-decoration:none;font-weight:500}
+        .rb-opts label{display:flex;align-items:center;gap:6px;cursor:pointer;color:#6B7260}
+        .rb-opts a{color:#C05C28;text-decoration:none;font-weight:500}
         .rb-opts a:hover{text-decoration:underline}
-        .rb-submit{width:100%;padding:13px;background:#ffc928;color:#064e3b;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s;font-family:inherit}
-        .rb-submit:hover:not(:disabled){background:#f5bc1a}
+        .rb-submit{width:100%;padding:13px;background:#C05C28;color:#ffffff;border:none;border-radius:2px;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s;font-family:inherit;letter-spacing:0.04em}
+        .rb-submit:hover:not(:disabled){background:#A04520}
         .rb-submit:disabled{opacity:.6;cursor:not-allowed}
-        .rb-help{margin-top:20px;text-align:center;font-size:13px;color:#52675f}
-        .rb-help a{color:#009d91;font-weight:500}
-        .rb-footer{padding:20px 40px;text-align:center;font-size:12px;color:#52675f;border-top:1px solid #e8f0ea}
-        dialog{border-radius:12px;border:none;padding:32px;max-width:400px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.15);font-family:Montserrat,Arial,sans-serif}
+        .rb-help{margin-top:20px;text-align:center;font-size:13px;color:#6B7260}
+        .rb-help a{color:#C05C28;font-weight:500}
+        .rb-footer{padding:20px 40px;text-align:center;font-size:12px;color:#6B7260;border-top:1px solid #D6CEBB}
+        dialog{border-radius:2px;border:none;padding:32px;max-width:400px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.15);font-family:'Open Sans',system-ui,sans-serif}
         dialog::backdrop{background:rgba(0,0,0,.4)}
-        .dlg-close{position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:20px;color:#52675f}
-        dialog h2{font-family:Poppins,sans-serif;font-size:20px;color:#064e3b;margin:0 0 8px}
-        dialog .muted{color:#52675f;margin-bottom:20px}
-        dialog p[role=status]{color:#009d91;font-size:13px;margin-top:12px}
+        .dlg-close{position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:20px;color:#6B7260}
+        dialog h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:#1A3428;margin:0 0 8px}
+        dialog .muted{color:#6B7260;margin-bottom:20px}
+        dialog p[role=status]{color:#C05C28;font-size:13px;margin-top:12px}
         dialog{position:relative}
       `}</style>
 
@@ -124,21 +122,21 @@ export default function Login() {
           {/* Brand panel */}
           <aside className="rb-brand">
             <div>
-              <img className="mark" src="/logo-horizontal.png" alt="RutaBrasil" />
-              <div className="word">rutabrasil<span>.co</span></div>
+              <div className="wordmark">Los Huapes</div>
+              <span className="wordmark-sub">Panel Admin</span>
             </div>
             <div>
               <div className="rb-eyebrow">Portal de gestión</div>
-              <h1>Conectamos Brasil.<br /><span>Creamos oportunidades.</span></h1>
-              <p>Un espacio para gestionar, colaborar y hacer crecer nuestra comunidad de viajes y negocios.</p>
+              <h1>Fundo Los Huapes.<br /><span>Río San Pedro.</span></h1>
+              <p>Gestiona destinos, rutas y logística del fundo desde un solo lugar.</p>
             </div>
-            <small>Maragogi, Alagoas · Brasil</small>
+            <small>Región de Los Ríos · Chile</small>
           </aside>
 
           {/* Access panel */}
           <section className="rb-access">
             <header className="rb-top">
-              <a href="https://rutabrasil.co/">← Volver al sitio</a>
+              <a href="https://loshuapes.cl/">← Volver al sitio</a>
               <span>Portal privado</span>
             </header>
 
@@ -232,7 +230,7 @@ export default function Login() {
             </div>
 
             <footer className="rb-footer">
-              © 2026 rutabrasil.co · Viaja. Explora. Vive.
+              © 2026 loshuapes.cl · Río San Pedro · Región de Los Ríos
             </footer>
           </section>
         </main>

@@ -87,8 +87,8 @@ export default function SlideOver({
               margin: 0,
               fontSize: 18,
               fontWeight: 700,
-              color: "#064E3B",
-              fontFamily: "Poppins, sans-serif",
+              color: "#1A3428",
+              fontFamily: "'Playfair Display', Georgia, serif",
             }}
           >
             {title}

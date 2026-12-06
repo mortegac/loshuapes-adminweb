@@ -1,0 +1,22 @@
+{
+  "name": "loshuapes-adminweb-infra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AWS CDK v2 app that hosts the loshuapes admin web SPA on S3 + CloudFront.",
+  "scripts": {
+    "synth": "npx cdk synth --profile loshuapes",
+    "deploy": "npx cdk deploy --profile loshuapes",
+    "diff": "npx cdk diff --profile loshuapes",
+    "bootstrap": "npx cdk bootstrap --profile loshuapes"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.160.0",
+    "constructs": "^10.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "aws-cdk": "^2.1000.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.0"
+  }
+}

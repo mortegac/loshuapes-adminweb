@@ -40,7 +40,7 @@ function UserAvatar({ email }: { email: string }) {
   return (
     <div style={{
       width: 36, height: 36, borderRadius: "50%",
-      background: "#FFC928", color: "#064E3B",
+      background: "#B8944A", color: "#1A3428",
       display: "flex", alignItems: "center", justifyContent: "center",
       fontSize: 13, fontWeight: 800, flexShrink: 0,
     }}>
@@ -66,13 +66,35 @@ export default function AdminLayout() {
 
   const SidebarContent = () => (
     <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-      {/* Logo */}
+      {/* Wordmark */}
       <div style={{
         padding: "20px 20px 16px",
         borderBottom: "1px solid rgba(255,255,255,0.08)",
         flexShrink: 0,
       }}>
-        <img src="/logo.png" alt="RutaBrasil" style={{ height: 44, width: "auto", display: "block" }} />
+        <span style={{
+          fontFamily: "'Playfair Display', Georgia, serif",
+          fontSize: 22,
+          fontWeight: 700,
+          color: "#ffffff",
+          letterSpacing: "0.02em",
+          display: "block",
+          lineHeight: 1.2,
+        }}>
+          Los Huapes
+        </span>
+        <span style={{
+          fontFamily: "'Open Sans', system-ui, sans-serif",
+          fontSize: 10,
+          fontWeight: 600,
+          letterSpacing: "0.14em",
+          textTransform: "uppercase",
+          color: "#C05C28",
+          display: "block",
+          marginTop: 2,
+        }}>
+          Panel Admin
+        </span>
       </div>
 
       {/* Nav */}
@@ -101,8 +123,8 @@ export default function AdminLayout() {
                     padding: "9px 12px",
                     marginBottom: 2,
                     borderRadius: 10,
-                    color: isActive ? "#064E3B" : "rgba(255,255,255,0.8)",
-                    background: isActive ? "#FFC928" : "transparent",
+                    color: isActive ? "#1A3428" : "rgba(255,255,255,0.8)",
+                    background: isActive ? "#B8944A" : "transparent",
                     textDecoration: "none",
                     fontSize: 14,
                     fontWeight: isActive ? 700 : 500,
@@ -166,7 +188,7 @@ export default function AdminLayout() {
   const SIDEBAR_W = 256;
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "#064E3B" }}>
+    <div style={{ display: "flex", minHeight: "100vh", background: "#1A3428" }}>
 
       {/* Mobile overlay */}
       {sidebarOpen && (
@@ -187,7 +209,7 @@ export default function AdminLayout() {
         style={{
           width: SIDEBAR_W, flexShrink: 0,
           position: "fixed", inset: "0 auto 0 0",
-          background: "#064E3B", zIndex: 10,
+          background: "#1A3428", zIndex: 10,
         }}
       >
         <SidebarContent />
@@ -199,7 +221,7 @@ export default function AdminLayout() {
         style={{
           width: SIDEBAR_W, flexShrink: 0,
           position: "fixed", inset: "0 auto 0 0",
-          background: "#064E3B", zIndex: 30,
+          background: "#1A3428", zIndex: 30,
           transform: sidebarOpen ? "translateX(0)" : "translateX(-100%)",
           display: "none", // shown via media query below
         }}
@@ -212,7 +234,7 @@ export default function AdminLayout() {
         display: "flex",
         flexDirection: "column",
         minHeight: "100vh",
-        background: "#064E3B",
+        background: "#1A3428",
         padding: "10px 10px 10px 0",
       }}>
         {/* Inner card */}
@@ -239,7 +261,7 @@ export default function AdminLayout() {
               style={{
                 display: "none", // shown via media query
                 background: "none", border: "none", cursor: "pointer",
-                color: "#064E3B", padding: 4,
+                color: "#1A3428", padding: 4,
               }}
             >
               {sidebarOpen ? <X size={22} /> : <Menu size={22} />}
@@ -248,9 +270,9 @@ export default function AdminLayout() {
             {/* Breadcrumb */}
             <div style={{ flex: 1 }}>
               <span style={{ fontSize: 11, color: "#9a9080", fontWeight: 500, letterSpacing: "0.04em" }}>
-                RUTABRASIL
+                LOS HUAPES
               </span>
-              <div style={{ fontSize: 18, fontWeight: 800, color: "#064E3B", fontFamily: "Poppins, sans-serif", lineHeight: 1.2 }}>
+              <div style={{ fontSize: 18, fontWeight: 700, color: "#1A3428", fontFamily: "'Playfair Display', Georgia, serif", lineHeight: 1.2 }}>
                 {pageTitle}
               </div>
             </div>
@@ -269,7 +291,7 @@ export default function AdminLayout() {
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <UserAvatar email={user.email} />
                   <div style={{ display: "none" }}> {/* hidden on mobile */}
-                    <div style={{ fontSize: 13, fontWeight: 700, color: "#064E3B" }}>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: "#1A3428" }}>
                       {user.email.split("@")[0]}
                     </div>
                     <div style={{ fontSize: 11, color: "#5a7566" }}>

@@ -6,7 +6,7 @@ if (!EMAIL || !PASSWORD) {
   throw new Error("E2E_EMAIL / E2E_PASSWORD must be set (see .env.e2e)");
 }
 
-test.describe("RutaBrasil Admin — Login", () => {
+test.describe("Los Huapes Admin — Login", () => {
   test("login succeeds and redirects to dashboard", async ({ page }) => {
     await page.goto("/auth/login");
 
@@ -18,15 +18,15 @@ test.describe("RutaBrasil Admin — Login", () => {
     await expect(page.locator("h1")).toContainText(/Dashboard|Bienvenido/i);
   });
 
-  test("sidebar shows brand logo", async ({ page }) => {
+  test("sidebar shows brand wordmark", async ({ page }) => {
     await page.goto("/auth/login");
     await page.fill('input[type="email"]', EMAIL);
     await page.fill('input[type="password"]', PASSWORD);
     await page.click('button[type="submit"]');
     await page.waitForURL(/\/panel/);
 
-    const logo = page.locator('img[alt="RutaBrasil"]');
-    await expect(logo).toBeVisible();
+    const wordmark = page.locator("aside").filter({ hasText: "Los Huapes" }).first();
+    await expect(wordmark).toBeVisible();
   });
 
   test("destinations page loads", async ({ page }) => {

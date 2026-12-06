@@ -17,7 +17,7 @@ export default function Dashboard() {
         Bienvenido 👋
       </h1>
       <p style={{ margin: "0 0 32px", color: "#5a7566" }}>
-        {user?.email ?? "Administrador"} · Panel de gestión RutaBrasil
+        {user?.email ?? "Administrador"} · Panel de gestión Los Huapes
       </p>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>

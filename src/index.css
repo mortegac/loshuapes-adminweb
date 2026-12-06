@@ -1,27 +1,79 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #064E3B;
-  --color-teal: #009D91;
-  --color-gold: #FFC928;
-  --color-sand: #F2E5C8;
-  --color-cream: #fffdf8;
-  --color-ink: #18372e;
-  --color-muted: #5a7566;
-  --color-brand-dark: #043828;
-  --color-brand-light: #0a6b52;
+  /* ── Remapped admin tokens → Los Huapes palette ── */
+  --color-brand:       #1A3428;   /* forest */
+  --color-brand-dark:  #0D1207;   /* dark */
+  --color-brand-light: #2A5440;   /* lighter forest */
+  --color-teal:        #C05C28;   /* ember accent (replaces teal) */
+  --color-gold:        #B8944A;
+  --color-sand:        #F4EFE4;   /* cream */
+  --color-cream:       #F4EFE4;
+  --color-ink:         #0D1207;   /* dark text */
+  --color-muted:       #6B7260;
+
+  /* ── Explicit Los Huapes tokens ── */
+  --color-forest:      #1A3428;
+  --color-ember:       #C05C28;
+  --color-dark:        #0D1207;
+
+  /* ── Typography ── */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body:    'Open Sans', system-ui, -apple-system, sans-serif;
+  --font-ui:      'Open Sans', system-ui, -apple-system, sans-serif;
+
+  /* ── Border radius: max 2px (sharp corners per design system) ── */
+  --radius: 2px;
 }
 
 * {
   box-sizing: border-box;
 }
 
+/* Sharp corners globally — override browser/component defaults */
+*, *::before, *::after {
+  border-radius: var(--radius);
+}
+
+/* Allow full-circle avatars/badges to stay circular when explicitly set */
+.rounded-full { border-radius: 9999px !important; }
+
 body {
-  background-color: #fffdf8;
-  color: #18372e;
-  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
   margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Text selection */
+::selection {
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+}
+::-moz-selection {
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-gold);
+  border-radius: 2px;
+  border: 2px solid var(--color-cream);
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--color-forest); }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 2px;
 }
 
 /* Sidebar transitions */

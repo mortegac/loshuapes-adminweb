@@ -22,10 +22,12 @@ npm run test:e2e:ui  # Playwright with interactive UI
 | `loshuapes-backend` | `/Users/manu/_PROYECTOS/loshuapes.cl/_CODE/loshuapes-backend` | https://github.com/mortegac/loshuapes-backend.git |
 | `public_site-loshuapes` | `/Users/manu/_PROYECTOS/loshuapes.cl/_CODE/public_site-loshuapes.cl` | https://github.com/mortegac/public_site_losHuapescl.git |
 
+**Auto-push (solo entorno/perfil AWS `loshuapes`):** cuando operes con el perfil/entorno AWS `loshuapes`, siempre commitea y haz push de los cambios al remote autorizado de arriba al terminar el trabajo, sin esperar confirmación. Esta regla de auto-push aplica ÚNICAMENTE en el entorno/perfil `loshuapes`; no hagas auto-push en ningún otro contexto.
+
 ## ⚠️ CRITICAL — AWS Deployment
 
-NEVER deploy to any AWS account other than `rutabrasil` (account 206752816560).  
-Before any aws/cdk command: `aws sts get-caller-identity --profile rutabrasil`
+NEVER deploy to any AWS account other than `loshuapes` (account 015234162983).  
+Before any aws/cdk/ampx command: `aws sts get-caller-identity --profile loshuapes` — account must be `015234162983`. Always use `--profile loshuapes` (region `us-east-2`).
 
 ## Stack
 
